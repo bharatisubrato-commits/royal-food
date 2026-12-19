@@ -1,0 +1,6 @@
+{
+  "name": "ROYAL FOOD WORLD",
+  "description": "Authentic North Indian and South Indian dining in City Centre, Durgapur. Open 10 AM to 3 AM daily for dine-in, family feasts, and late-night cravings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

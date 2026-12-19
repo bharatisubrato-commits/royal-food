@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "MenuCategory": {
+      "title": "MenuCategory",
+      "description": "A culinary category grouping North Indian and South Indian dishes at ROYAL FOOD WORLD.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "region": { "type": "string", "enum": ["North Indian", "South Indian", "Both"] },
+        "description": { "type": "string", "maxLength": 240 },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["id", "name", "slug", "region", "sortOrder"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "An individual dish served at ROYAL FOOD WORLD with dietary, spice, and pricing metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 360 },
+        "price": { "type": "integer" },
+        "region": { "type": "string", "enum": ["North Indian", "South Indian"] },
+        "isVeg": { "type": "boolean" },
+        "spiceLevel": { "type": "string", "enum": ["Mild", "Medium", "Hot", "Fiery"] },
+        "isChefSpecial": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "imageKey": {
+          "type": "string",
+          "enum": [
+            "hero_spread",
+            "dining_hall",
+            "paneer_tikka",
+            "murgh_malai_kebab",
+            "chicken_65",
+            "medu_vada",
+            "amritsari_fish_tikka",
+            "butter_chicken",
+            "dal_makhani",
+            "kadai_paneer",
+            "rogan_josh",
+            "palak_paneer",
+            "chicken_chettinad",
+            "chana_masala",
+            "masala_dosa",
+            "mysore_masala_dosa",
+            "ghee_roast_podi_dosa",
+            "rava_onion_dosa",
+            "ghee_podi_idli",
+            "tomato_onion_uttapam",
+            "paper_plain_dosa",
+            "biryani",
+            "awadhi_mutton_biryani",
+            "subz_zafrani_biryani",
+            "bisi_bele_bath",
+            "jeera_pulao",
+            "butter_garlic_naan",
+            "laccha_paratha",
+            "malabar_parotta",
+            "madras_filter_kaapi",
+            "royal_mango_lassi",
+            "gulab_jamun_rabri"
+          ]
+        },
+        "altText": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "sortOrder": { "type": "integer" }
+      },
+      "required": ["id", "categoryId", "name", "description", "price", "region", "isVeg", "spiceLevel", "isChefSpecial", "isNew", "isPopular", "imageKey", "altText", "sortOrder"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "A customer table reservation request linked to the authenticated guest account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "guestName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 20, "pattern": "^[0-9+\\-\\s]{8,20}$" },
+        "email": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "partySize": { "type": "integer" },
+        "seatingPreference": { "type": "string", "enum": ["Indoor AC", "Family Booth", "Late-Night Lounge", "Quiet Corner"] },
+        "occasion": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "guestName", "phone", "date", "time", "partySize", "seatingPreference", "status", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "A customer inquiry or catering message submitted through the Contact page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 20, "pattern": "^[0-9+\\-\\-\\s]{8,20}$" },
+        "email": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "subject", "message", "status", "createdAt"]
+    },
+    "GuestReview": {
+      "title": "GuestReview",
+      "description": "A public guest review for ROYAL FOOD WORLD containing no private contact PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "visitType": { "type": "string", "enum": ["Family Dinner", "Late Night Dining", "Business Lunch", "Weekend Feast", "Celebration"] },
+        "rating": { "type": "integer" },
+        "dishHighlight": { "type": "string", "maxLength": 80 },
+        "comment": { "type": "string", "minLength": 12, "maxLength": 600 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "visitType", "rating", "comment", "approved", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MenuCategory" },
+      "description": "Publicly readable menu categories managed by verified restaurant administrators."
+    },
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Publicly readable North and South Indian menu items managed by verified restaurant administrators."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Private table reservation requests accessible only to the owning guest and verified administrators."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private contact and event inquiries accessible only to the submitting user and verified administrators."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/GuestReview" },
+      "description": "Public guest reviews without PII; verified users may publish their own review."
+    },
+    "/admins/{adminUid}": {
+      "schema": "object",
+      "description": "Admin role registry verified server-side in security rules."
+    }
+  }
+}
